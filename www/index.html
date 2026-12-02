@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#e9ebe2">
+  <meta name="color-scheme" content="light">
+  <title>抢15 · 赫伯特·西蒙的十五游戏</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="masthead">
+      <div class="title-block">
+        <h1>抢15</h1>
+        <p class="subtitle">赫伯特·西蒙的十五游戏</p>
+      </div>
+      <div class="head-actions">
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="关闭音效" aria-pressed="true">
+          <svg class="snd-on" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M4 9.2h3.1L11.5 6v12L7.1 14.8H4z" fill="currentColor"/>
+            <path d="M14.8 9.1a4 4 0 0 1 0 5.8M17.4 6.6a8 8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="snd-off" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M4 9.2h3.1L11.5 6v12L7.1 14.8H4z" fill="currentColor"/>
+            <path d="M15 9.5l5.5 5.5M20.5 9.5L15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="help-btn" class="icon-btn icon-btn--help" type="button" aria-label="玩法与关于">?</button>
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-label="比分">
+      <div class="seat" data-seat="0">
+        <div class="seat-name"><span class="seat-dot"></span><span data-seat-name>你</span></div>
+        <div class="seat-wins" data-seat-wins>0</div>
+        <div class="seat-picks" data-seat-picks>—</div>
+      </div>
+      <div class="draws">
+        <div class="draws-label">和</div>
+        <b data-draws>0</b>
+        <div class="draws-picks">—</div>
+      </div>
+      <div class="seat seat--right" data-seat="1">
+        <div class="seat-name"><span class="seat-dot"></span><span data-seat-name>电脑</span></div>
+        <div class="seat-wins" data-seat-wins>0</div>
+        <div class="seat-picks" data-seat-picks>—</div>
+      </div>
+    </section>
+
+    <p class="status" aria-live="polite">
+      <span class="status-main" data-status-main>轮到你</span>
+      <span class="status-sub" data-status-sub>凑出三个和为 15 的数</span>
+    </p>
+
+    <main class="board-wrap">
+      <div id="board" class="board pre" role="group" aria-label="数字棋盘"></div>
+    </main>
+
+    <section class="controls" aria-label="游戏设置">
+      <div class="control-row">
+        <div class="seg" role="group" aria-label="对局模式">
+          <button type="button" class="seg-btn" data-mode="ai" aria-pressed="true">人机</button>
+          <button type="button" class="seg-btn" data-mode="pvp" aria-pressed="false">双人</button>
+        </div>
+        <div class="control-actions">
+          <button id="magic-btn" class="text-btn" type="button" aria-pressed="false" title="切换洛书幻方排列">洛书</button>
+          <button id="restart-btn" class="icon-btn icon-btn--restart" type="button" aria-label="重开本局">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M20 11.5a8 8 0 1 1-2.4-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M20 4.5v7h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="control-row level-row" data-level-row>
+        <span class="control-label">难度</span>
+        <div class="seg seg--levels" role="group" aria-label="电脑难度">
+          <button type="button" class="seg-btn" data-level="easy" aria-pressed="false">入门</button>
+          <button type="button" class="seg-btn" data-level="normal" aria-pressed="true">进阶</button>
+          <button type="button" class="seg-btn" data-level="perfect" aria-pressed="false">完美</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="rule-line">任取三个数，和为 15 即胜。</p>
+  </div>
+
+  <div class="sheet-layer" id="result-layer" hidden>
+    <div class="backdrop" data-close="result"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-title" tabindex="-1">
+      <p class="sheet-kicker" id="result-kicker">人机 · 进阶</p>
+      <h2 class="sheet-title" id="result-title">你赢了</h2>
+      <p class="sheet-reason" id="result-reason"></p>
+      <div class="mini-magic" id="result-grid" aria-hidden="true"></div>
+      <p class="sheet-note" id="result-note"></p>
+      <div class="sheet-actions">
+        <button type="button" class="primary-btn" id="result-again">再来一局</button>
+        <button type="button" class="ghost-btn" id="result-close">看看棋盘</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet-layer" id="about-layer" hidden>
+    <div class="backdrop" data-close="about"></div>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1">
+      <p class="sheet-kicker">赫伯特·西蒙 · 问题表征</p>
+      <h2 class="sheet-title" id="about-title">十五，藏在洛书里</h2>
+      <div class="about-block">
+        <h3>怎么玩</h3>
+        <p>两人轮流从 1–9 中取一个还没被取走的数字。谁先让手里的三个数相加等于 15，谁就赢；九个数取完仍没人凑出 15，判和。</p>
+      </div>
+      <div class="about-block">
+        <h3>为什么是洛书</h3>
+        <p>把 1–9 排进这个三阶幻方，每一行、每一列、两条对角线的和都是 15。</p>
+        <div class="mini-magic mini-magic--about" id="about-grid" aria-hidden="true"></div>
+        <p>于是「凑 15」和井字棋的「连成一线」是同一件事。西蒙在讨论人如何解决问题时用过这个游戏：换一种表示，问题的难度就变了。</p>
+      </div>
+      <div class="about-block about-block--keys">
+        <h3>操作</h3>
+        <p>点「洛书」在数字序和幻方序之间切换。数字键 1–9 可直接落子，方向键选格、回车确认，R 重开，M 切换洛书。</p>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="primary-btn" id="about-close">知道了</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
