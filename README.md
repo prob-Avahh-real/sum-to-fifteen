@@ -50,7 +50,7 @@ APK：`android/app/build/outputs/apk/debug/app-debug.apk`（debug 签名，3.6 M
 
 ### 下载 / 安装
 
-- GitHub Release：<https://github.com/prob-Avahh-real/sum-to-fifteen/releases/tag/v1.0.0>
+- GitHub Release：<https://github.com/prob-Avahh-real/sum-to-fifteen/releases/tag/v1.0.1>
 - 本地构建后：`adb install -r dist/sum-to-fifteen-debug.apk`
 
 debug 签名只适合自己安装体验，不适合直接上架。
