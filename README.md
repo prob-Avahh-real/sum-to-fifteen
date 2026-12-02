@@ -79,6 +79,7 @@ npm test
 npm install
 npm run build
 npx cap sync android
+echo "sdk.dir=/opt/homebrew/share/android-commandlinetools" > android/local.properties
 cd android
 JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ./gradlew assembleDebug
 ```

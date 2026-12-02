@@ -109,6 +109,7 @@
     }
 
     function showResult(app) {
+      if (!els.aboutLayer.hidden) closeLayer(els.aboutLayer);
       var mode = DATA.MODES[app.mode];
       var level = DATA.LEVELS[app.level];
       var game = app.game;
