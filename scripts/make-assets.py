@@ -88,17 +88,6 @@ def splash(w, h):
     im = Image.new("RGB", (w, h), PAPER[:3])
     d = ImageDraw.Draw(im)
     side = min(w, h)
-    # A quiet magic-square grid behind the mark.
-    inset = int(side * 0.26)
-    x0 = (w - side) / 2 + inset
-    y0 = (h - side) / 2 + inset
-    x1 = x0 + side - 2 * inset
-    y1 = y0 + side - 2 * inset
-    step = (x1 - x0) / 3
-    line = max(1, int(side * 0.002))
-    for i in range(4):
-        d.line([(x0 + i * step, y0), (x0 + i * step, y1)], fill=(32, 40, 35, 18), width=line)
-        d.line([(x0, y0 + i * step), (x1, y0 + i * step)], fill=(32, 40, 35, 18), width=line)
 
     title = "抢15"
     try:
@@ -109,17 +98,6 @@ def splash(w, h):
     tw = box[2] - box[0]
     th = box[3] - box[1]
     cx, cy = w / 2, h / 2 - side * 0.01
-    # Mask the grid line behind the title so it does not read as a strike-through.
-    d.rounded_rectangle(
-        [
-            int(cx - tw / 2 - side * 0.045),
-            int(cy - th / 2 - side * 0.02),
-            int(cx + tw / 2 + side * 0.045),
-            int(cy + th / 2 + side * 0.02),
-        ],
-        radius=int(side * 0.02),
-        fill=PAPER[:3],
-    )
     d.text((cx - tw / 2 - box[0], cy - th / 2 - box[1]), title, font=fnt, fill=INK)
 
     line_w = int(side * 0.20)
