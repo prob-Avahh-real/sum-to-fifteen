@@ -48,6 +48,13 @@
 APK：`android/app/build/outputs/apk/debug/app-debug.apk`（debug 签名，3.6 MB）。
 当前没有连接 Android 设备，因此**未做真机安装验证**；产物本身已通过 `aapt dump badging` 与 `apksigner verify`。
 
+### 下载 / 安装
+
+- GitHub Release：<https://github.com/prob-Avahh-real/sum-to-fifteen/releases/tag/v1.0.0>
+- 本地构建后：`adb install -r dist/sum-to-fifteen-debug.apk`
+
+debug 签名只适合自己安装体验，不适合直接上架。
+
 ## 运行
 
 纯静态、零外部资源，双击 `index.html` 也能玩：
