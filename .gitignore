@@ -11,15 +11,3 @@ android/build/
 android/local.properties
 ios/App/Pods/
 ios/App/build/
-
-# Build, cache & secret exclusions
-.env
-.env.*
-!.env.example
-.npm-cache/
-.build/
-DerivedData/
-.gradle/
-__pycache__/
-.venv/
-*.aab
